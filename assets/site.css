@@ -1201,3 +1201,50 @@ span.site-brand-media[data-shape='icon'] {
   background: var(--ods-color-action-primary-tint);
   color: var(--ods-color-action-primary-text);
 }
+
+/* FamodFarmer spotlight: a screenshot of the sample farm, matched to the mode.
+   Hidden on phones to keep the first load small. */
+.site-ff-shot {
+  margin: var(--ods-space-5) 0 0;
+  overflow: hidden;
+  border: 1px solid var(--ods-color-border-card);
+  border-radius: var(--ods-radius-tile);
+
+  & img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+}
+
+.site-ff-shot img[data-mode='dark'] {
+  display: none;
+}
+
+:root[data-ods-mode='dark'] .site-ff-shot {
+  & img[data-mode='light'] {
+    display: none;
+  }
+
+  & img[data-mode='dark'] {
+    display: block;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-ods-mode='light']) .site-ff-shot {
+    & img[data-mode='light'] {
+      display: none;
+    }
+
+    & img[data-mode='dark'] {
+      display: block;
+    }
+  }
+}
+
+@media (width < 640px) {
+  .site-ff-shot {
+    display: none;
+  }
+}
