@@ -1097,3 +1097,25 @@ main {
 .site-crypto {
   gap: var(--ods-space-3);
 }
+
+/* FamodFarmer spotlight on the home page: three small figures. */
+.site-ff-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ods-space-3);
+  margin: var(--ods-space-4) 0 0;
+  padding: 0;
+  list-style: none;
+
+  & > li {
+    padding: var(--ods-space-4);
+    border-radius: var(--ods-radius-tile);
+    background: var(--ods-color-bg-subtle);
+  }
+}
+
+@media (width < 640px) {
+  .site-ff-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -10,6 +10,7 @@ Personal website for Olaseni Otusanya.
 
 ## Current work
 
+- **FamodFarmer**: poultry farm records on WhatsApp, in pilot (`/famodfarmer/`)
 - **Unabdicated**: book on judgment, agency and the human mind in the age of AI
 - **PolicyPilot**: AI-assisted policy analysis prototype
 - **Treeinapool**: digital growth and local-visibility studio
