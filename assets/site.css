@@ -1119,3 +1119,85 @@ main {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Building cards: product logos and covers.
+   The FamodFarmer lockup keeps its brand greens (a logo, not UI colour):
+   the light-mode file uses #1f6b3a, the reversed file #6fd08c. The wordmark
+   ink follows the text colour so it works in both modes. */
+.site-ff-logo {
+  --site-ff-green: #1f6b3a;
+  --site-ff-cut: #ffffff;
+
+  margin: 0;
+  color: var(--ods-color-text-primary);
+  line-height: 0;
+}
+
+:root[data-ods-mode='dark'] .site-ff-logo {
+  --site-ff-green: #6fd08c;
+  --site-ff-cut: #0e0f12;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-ods-mode='light']) .site-ff-logo {
+    --site-ff-green: #6fd08c;
+    --site-ff-cut: #0e0f12;
+  }
+}
+
+.site-ff-logo__art {
+  inline-size: min(100%, 17.5rem);
+  block-size: auto;
+}
+
+.site-ff-logo__mark {
+  fill: var(--site-ff-green);
+}
+
+.site-ff-logo__ink {
+  fill: currentColor;
+}
+
+.site-ff-logo__cut {
+  fill: none;
+  stroke: var(--site-ff-cut);
+  stroke-linecap: round;
+}
+
+.site-brand-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ods-space-4);
+
+  & > .ods-card__title {
+    margin: 0;
+  }
+}
+
+.site-brand-media {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 4.5rem;
+}
+
+img.site-brand-media[data-shape='cover'] {
+  inline-size: 3rem;
+  block-size: auto;
+  margin-inline: 0.75rem;
+  border-radius: var(--ods-radius-selection);
+  box-shadow: var(--ods-elevation-float);
+}
+
+img.site-brand-media[data-shape='logo'] {
+  block-size: auto;
+}
+
+span.site-brand-media[data-shape='icon'] {
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  margin-inline: 0.5rem;
+  border-radius: var(--ods-radius-tile);
+  background: var(--ods-color-action-primary-tint);
+  color: var(--ods-color-action-primary-text);
+}
